@@ -1,3 +1,4 @@
+mod create_workshop;
 mod inspire;
 
 use laravel::schedule::{self, Schedule};

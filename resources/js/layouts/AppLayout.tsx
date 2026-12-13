@@ -22,8 +22,9 @@ export default function AppLayout({ title, subtitle, backHref, headerAction, chi
     const page = usePage<SharedProps>();
     const currentUrl = page.url.split('?')[0] ?? '/';
     const appName = page.props.name || 'BengkelCatat';
-    const workshopName = page.props.auth?.user?.workshopName;
-    const isOwner = page.props.auth?.user?.role === 'owner';
+    const user = page.props.auth?.user ?? null;
+    const workshopName = user?.workshopName;
+    const isOwner = user?.role === 'owner';
 
     const flashToast = page.flash?.toast;
     const notice =
@@ -96,7 +97,19 @@ export default function AppLayout({ title, subtitle, backHref, headerAction, chi
                             </div>
                         </div>
 
-                        {headerAction && <div className="shrink-0">{headerAction}</div>}
+                        <div className="flex shrink-0 items-center gap-2">
+                            {headerAction}
+                            {user && !headerAction && (
+                                <Link
+                                    href="/logout"
+                                    method="post"
+                                    as="button"
+                                    className="inline-flex min-h-11 items-center rounded-xl border border-line bg-card px-3 text-xs font-semibold text-muted transition hover:bg-surface hover:text-ink"
+                                >
+                                    Keluar
+                                </Link>
+                            )}
+                        </div>
                     </div>
                 </header>
 
