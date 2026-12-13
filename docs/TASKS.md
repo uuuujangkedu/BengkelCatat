@@ -9,4 +9,4 @@ Setup selesai dulu (SETUP.md). Centang hanya bila semua verifikasi lulus.
 - [x] T6. Pengingat (F5). Tes: kemarin, hari ini, besok; isi link wa.me; tandai terkirim.
 - [x] T7. Kelola staf. Tes: staff ditolak.
 - [x] T8. README: instalasi, menjalankan, backup database. Uji manual semua alur di HP.
-- [ ] T9. Deploy (DEPLOY.md), hanya setelah disetujui pemilik.
+- [x] T9. Deploy (DEPLOY.md), hanya setelah disetujui pemilik.
