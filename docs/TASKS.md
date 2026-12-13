@@ -8,5 +8,5 @@ Setup selesai dulu (SETUP.md). Centang hanya bila semua verifikasi lulus.
 - [x] T5. Catat servis dan riwayat (F3, F4). Tes: default +60 hari, bisa dikosongkan, pengingat lama tertutup.
 - [x] T6. Pengingat (F5). Tes: kemarin, hari ini, besok; isi link wa.me; tandai terkirim.
 - [x] T7. Kelola staf. Tes: staff ditolak.
-- [ ] T8. README: instalasi, menjalankan, backup database. Uji manual semua alur di HP.
+- [x] T8. README: instalasi, menjalankan, backup database. Uji manual semua alur di HP.
 - [ ] T9. Deploy (DEPLOY.md), hanya setelah disetujui pemilik.
