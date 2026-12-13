@@ -1,0 +1,51 @@
+name: Build Linux Release
+
+on:
+    workflow_dispatch:
+
+permissions:
+    contents: read
+
+jobs:
+    build:
+        name: Build linux-x86_64 release bundle
+        runs-on: ubuntu-24.04
+        env:
+            CARGO_TERM_COLOR: always
+            CARGO_BUILD_BUILD_DIR: '{workspace-root}/target'
+        steps:
+            - uses: actions/checkout@v4
+
+            - uses: dtolnay/rust-toolchain@stable
+
+            - uses: Swatinem/rust-cache@v2
+              with:
+                  cache-on-failure: true
+
+            - uses: actions/setup-node@v4
+              with:
+                  node-version: 24
+                  cache: npm
+
+            - name: Build frontend assets
+              run: |
+                  npm ci
+                  npm run build
+
+            - name: Build release binary
+              run: cargo build --release
+
+            - name: Package release bundle
+              run: |
+                  mkdir -p dist/resources
+                  cp target/release/bengkel-catat dist/bengkel-catat
+                  chmod +x dist/bengkel-catat
+                  cp -r public dist/public
+                  cp -r resources/views dist/resources/views
+                  tar -czf bengkel-catat-linux-x86_64.tar.gz -C dist .
+
+            - uses: actions/upload-artifact@v4
+              with:
+                  name: bengkel-catat-linux-x86_64
+                  path: bengkel-catat-linux-x86_64.tar.gz
+                  retention-days: 7

@@ -1,5 +1,7 @@
 use laravel::foundation::ApplicationBuilder;
 use laravel::head::{Head, Robots};
+use laravel::http::middleware::TokenMismatch;
+use laravel::prelude::*;
 use laravel::{Application, inertia, model};
 
 use crate::http::middleware::{HandleInertiaRequests, example_middleware};
@@ -21,6 +23,19 @@ pub fn configure() -> ApplicationBuilder {
             head.error(404, Head::new().title("Halaman Tidak Ditemukan"));
             head.error(500, Head::new().title("Terjadi Kesalahan"));
         })
+        .with_errors(|errors, _| {
+            errors.render(|_: &TokenMismatch, request, _| {
+                if request.header("X-Inertia").is_some() {
+                    return Some(
+                        Redirect::back()
+                            .status(303)
+                            .with("status", "Sesi halaman kedaluwarsa. Silakan coba lagi."),
+                    );
+                }
+
+                None
+            });
+        })
         .with_auth(|auth, _| {
             auth.session::<model::Users<User>>();
         })
@@ -32,6 +47,7 @@ pub fn configure() -> ApplicationBuilder {
                 .health("/up");
         })
         .with_middleware(|middleware, _| {
+            middleware.trust_proxies(["127.0.0.1", "::1"]);
             middleware.web(|web| {
                 web.append(inertia::middleware(HandleInertiaRequests))
                     .append(example_middleware);
