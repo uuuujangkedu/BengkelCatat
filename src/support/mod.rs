@@ -31,3 +31,48 @@ pub fn normalize_whatsapp(raw: &str) -> Option<String> {
         None
     }
 }
+
+pub fn percent_encode(input: &str) -> String {
+    let mut encoded = String::with_capacity(input.len());
+
+    for byte in input.bytes() {
+        let is_unreserved = byte.is_ascii_alphanumeric() || matches!(byte, b'-' | b'_' | b'.' | b'~');
+
+        if is_unreserved {
+            encoded.push(char::from(byte));
+        } else {
+            encoded.push('%');
+            encoded.push(hex_upper(byte >> 4));
+            encoded.push(hex_upper(byte & 0x0F));
+        }
+    }
+
+    encoded
+}
+
+pub fn whatsapp_reminder_url(
+    whatsapp: &str,
+    customer_name: &str,
+    plate: &str,
+    brand_model: &str,
+    workshop_name: &str,
+) -> String {
+    let safe_number: String = whatsapp
+        .chars()
+        .filter(|character| character.is_ascii_digit())
+        .collect();
+
+    let message = format!(
+        "Halo {customer_name}, kami dari {workshop_name} mengingatkan jadwal servis berkala motor {brand_model} ({plate}) sudah jatuh tempo. Silakan mampir ke bengkel kami. Terima kasih."
+    );
+
+    format!("https://wa.me/{safe_number}?text={}", percent_encode(&message))
+}
+
+fn hex_upper(nibble: u8) -> char {
+    match nibble {
+        0..=9 => char::from(b'0' + nibble),
+        10..=15 => char::from(b'A' + (nibble - 10)),
+        _ => '0',
+    }
+}
