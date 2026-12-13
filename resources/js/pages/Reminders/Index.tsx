@@ -1,5 +1,8 @@
 import { Form, Link } from '@inertiajs/react';
 
+import { formatDateId } from '@/components/format';
+import { LicensePlate } from '@/components/LicensePlate';
+import { StatusDot } from '@/components/StatusDot';
 import AppLayout from '@/layouts/AppLayout';
 
 interface ReminderItem {
@@ -24,106 +27,105 @@ interface Props {
     overdueCount: number;
 }
 
-function formatDateId(isoDate: string): string {
-    const parts = isoDate.split('-').map(Number);
-    if (parts.length !== 3 || parts.some((value) => Number.isNaN(value))) {
-        return isoDate;
-    }
-    const [year, month, day] = parts;
-    return new Intl.DateTimeFormat('id-ID', {
-        day: 'numeric',
-        month: 'short',
-        year: 'numeric',
-        timeZone: 'UTC',
-    }).format(new Date(Date.UTC(year, month - 1, day)));
-}
-
 export default function Index({ reminders, today, dueTodayCount, overdueCount }: Props) {
     return (
-        <AppLayout title="Pengingat Servis" subtitle={`WIB · ${formatDateId(today)}`}>
+        <AppLayout title="Pengingat servis" subtitle={`${formatDateId(today)} · WIB`}>
             <section className="flex flex-col gap-4">
-                <div className="grid grid-cols-2 gap-3">
-                    <div className="rounded-2xl border border-line bg-card p-3.5 shadow-xs">
-                        <p className="text-xs font-medium text-muted">Jatuh Tempo Hari Ini</p>
-                        <p className="mt-1 text-2xl font-bold text-ink">{dueTodayCount}</p>
-                    </div>
-                    <div className="rounded-2xl border border-line bg-card p-3.5 shadow-xs">
-                        <p className="text-xs font-medium text-muted">Terlambat</p>
-                        <p className={`mt-1 text-2xl font-bold ${overdueCount > 0 ? 'text-red-700' : 'text-ink'}`}>
+                <div className="grid grid-cols-2 divide-x divide-line rounded-xl border border-line bg-card shadow-[0_1px_2px_rgba(0,0,0,0.04)]">
+                    <div className="p-4">
+                        <p className="text-xs leading-4 text-ink-muted">Terlambat</p>
+                        <p
+                            className={`mt-2 font-mono text-[28px] leading-none font-medium tabular-nums ${
+                                overdueCount > 0 ? 'text-danger' : 'text-ink'
+                            }`}
+                        >
                             {overdueCount}
+                        </p>
+                    </div>
+                    <div className="p-4">
+                        <p className="text-xs leading-4 text-ink-muted">Jatuh tempo hari ini</p>
+                        <p className="mt-2 font-mono text-[28px] leading-none font-medium text-ink tabular-nums">
+                            {dueTodayCount}
                         </p>
                     </div>
                 </div>
 
                 {reminders.length === 0 ? (
-                    <div className="rounded-2xl border border-line bg-card p-5 shadow-xs">
-                        <p className="text-xs font-semibold tracking-wide text-brand uppercase">Semua Terkendali</p>
-                        <h2 className="mt-1 text-lg font-bold text-ink">Belum ada pengingat jatuh tempo</h2>
-                        <p className="mt-1.5 text-sm leading-relaxed text-muted">
-                            Motor yang jadwal pengingatnya jatuh tempo hari ini atau terlambat akan tampil di sini.
+                    <div className="rounded-xl border border-line bg-card p-5 shadow-[0_1px_2px_rgba(0,0,0,0.04)]">
+                        <h2 className="text-base leading-6 font-medium text-ink">Tidak ada pengingat hari ini</h2>
+                        <p className="mt-1 text-sm leading-5 text-ink-secondary">
+                            Motor yang jatuh tempo servis hari ini atau sudah melewati jadwal akan tampil di sini.
                         </p>
 
-                        <div className="mt-4 flex flex-col gap-2.5">
+                        <div className="mt-4 flex flex-col gap-2">
                             <Link
                                 href="/motor"
-                                className="inline-flex min-h-12 w-full items-center justify-center rounded-xl bg-brand px-4 py-3 text-sm font-semibold text-white transition hover:bg-brand-hover"
+                                className="inline-flex min-h-11 w-full items-center justify-center rounded-lg bg-accent px-4 text-sm font-medium text-white transition-[background-color,transform] duration-150 ease-ui hover:bg-accent-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/40 active:scale-[0.98]"
                             >
-                                Cari Motor & Catat Servis
+                                Cari motor dan catat servis
                             </Link>
                             <Link
                                 href="/motor/tambah"
-                                className="inline-flex min-h-12 w-full items-center justify-center rounded-xl border border-line bg-surface px-4 py-3 text-sm font-semibold text-ink transition hover:bg-line/40"
+                                className="inline-flex min-h-11 w-full items-center justify-center rounded-lg border border-line-strong bg-raised px-4 text-sm font-medium text-ink transition-[background-color,transform] duration-150 ease-ui hover:bg-raised/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/40 active:scale-[0.98]"
                             >
-                                Tambah Pelanggan & Motor Baru
+                                Tambah motor baru
                             </Link>
                         </div>
                     </div>
                 ) : (
                     <ul className="flex flex-col gap-3">
                         {reminders.map((item) => (
-                            <li key={item.serviceId} className="rounded-2xl border border-line bg-card p-4 shadow-xs">
-                                <div className="flex items-start justify-between gap-2">
+                            <li
+                                key={item.serviceId}
+                                className="rounded-xl border border-line bg-card p-4 shadow-[0_1px_2px_rgba(0,0,0,0.04)]"
+                            >
+                                <div className="flex items-center justify-between gap-2">
                                     <Link
                                         href={`/motor/${item.motorcycleId}`}
-                                        className="inline-block rounded-lg bg-slate-bar px-2.5 py-1 font-mono text-sm font-bold tracking-wider text-white transition hover:opacity-90"
+                                        className="inline-flex rounded-md transition-opacity duration-150 ease-ui hover:opacity-85 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/40"
                                     >
-                                        {item.plate}
+                                        <LicensePlate plate={item.plate} />
                                     </Link>
-                                    <span
-                                        className={`shrink-0 rounded-full border px-2.5 py-0.5 text-xs font-semibold ${
-                                            item.isOverdue
-                                                ? 'border-red-200 bg-red-50 text-red-800'
-                                                : 'border-brand/25 bg-brand-soft text-brand'
-                                        }`}
-                                    >
-                                        {item.isOverdue ? `Terlambat ${item.daysOverdue} hari` : 'Jatuh tempo hari ini'}
-                                    </span>
+                                    <StatusDot
+                                        tone={item.isOverdue ? 'danger' : 'accent'}
+                                        label={item.isOverdue ? `Terlambat ${item.daysOverdue} hari` : 'Hari ini'}
+                                    />
                                 </div>
 
-                                <div className="mt-2.5">
+                                <div className="mt-3">
                                     <Link
                                         href={`/motor/${item.motorcycleId}`}
-                                        className="block text-base font-bold text-ink hover:underline"
+                                        className="block text-base leading-5 font-medium text-ink hover:underline"
                                     >
                                         {item.brandModel}
                                     </Link>
-                                    <p className="text-sm text-muted">
-                                        {item.customerName} · {item.customerWhatsapp}
-                                    </p>
-                                    <p className="mt-1.5 text-xs text-muted">
-                                        Servis terakhir {formatDateId(item.lastServiceDate)}:{' '}
-                                        <span className="text-ink">{item.lastDescription}</span>
+                                    <p className="mt-1 flex flex-wrap items-center gap-x-2 text-sm leading-5 text-ink-secondary">
+                                        <span>{item.customerName}</span>
+                                        <span aria-hidden="true" className="text-ink-muted">
+                                            ·
+                                        </span>
+                                        <span className="font-mono text-xs text-ink-muted tabular-nums">
+                                            {item.customerWhatsapp}
+                                        </span>
                                     </p>
                                 </div>
 
-                                <div className="mt-3.5 grid grid-cols-1 gap-2">
+                                <div className="mt-3 border-t border-dashed border-line-strong pt-3">
+                                    <p className="text-xs leading-4 text-ink-muted">
+                                        Servis terakhir {formatDateId(item.lastServiceDate)}
+                                    </p>
+                                    <p className="mt-1 text-sm leading-5 text-ink-secondary">{item.lastDescription}</p>
+                                </div>
+
+                                <div className="mt-4 flex flex-col gap-2">
                                     <a
                                         href={item.whatsappUrl}
                                         target="_blank"
                                         rel="noopener noreferrer"
-                                        className="inline-flex min-h-11 w-full items-center justify-center rounded-xl bg-emerald-700 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-emerald-800"
+                                        className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-lg bg-ink px-4 text-sm font-medium text-surface transition-[background-color,transform] duration-150 ease-ui hover:bg-ink/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/40 active:scale-[0.98]"
                                     >
-                                        Kirim Pengingat WhatsApp
+                                        <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-[#4cc38a]" />
+                                        <span>Kirim pengingat WhatsApp</span>
                                     </a>
 
                                     <Form action={`/pengingat/${item.serviceId}/terkirim`} method="post">
@@ -131,9 +133,9 @@ export default function Index({ reminders, today, dueTodayCount, overdueCount }:
                                             <button
                                                 type="submit"
                                                 disabled={processing}
-                                                className="inline-flex min-h-11 w-full items-center justify-center rounded-xl border border-line bg-surface px-4 py-2.5 text-sm font-semibold text-ink transition hover:bg-line/40 disabled:opacity-60"
+                                                className="inline-flex min-h-11 w-full items-center justify-center rounded-lg border border-line-strong bg-raised px-4 text-sm font-medium text-ink transition-[background-color,transform] duration-150 ease-ui hover:bg-raised/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/40 active:scale-[0.98] disabled:opacity-60"
                                             >
-                                                {processing ? 'Menyimpan...' : 'Tandai Terkirim'}
+                                                {processing ? 'Menyimpan...' : 'Tandai terkirim'}
                                             </button>
                                         )}
                                     </Form>

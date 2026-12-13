@@ -4,12 +4,12 @@ import GuestLayout from '@/layouts/GuestLayout';
 
 export default function Login() {
     return (
-        <GuestLayout title="Masuk ke Bengkel" subtitle="Gunakan akun pemilik atau mekanik yang telah dibuat.">
+        <GuestLayout title="Masuk ke catatan bengkel" subtitle="Gunakan akun pemilik atau mekanik yang terdaftar">
             <Form action="/login" method="post" className="flex flex-col gap-4">
                 {({ errors, processing }) => (
                     <>
-                        <div className="flex flex-col gap-1.5">
-                            <label htmlFor="email" className="text-sm font-semibold text-ink">
+                        <div className="flex flex-col gap-1">
+                            <label htmlFor="email" className="text-sm leading-5 font-medium text-ink">
                                 Email
                             </label>
                             <input
@@ -21,14 +21,16 @@ export default function Login() {
                                 autoComplete="email"
                                 inputMode="email"
                                 placeholder="nama@bengkel.id"
-                                className="min-h-12 w-full rounded-xl border border-line bg-surface px-3.5 text-base text-ink placeholder:text-muted/70 focus:border-brand focus:bg-card focus:outline-none"
+                                className="min-h-11 w-full rounded-lg border border-line-strong bg-surface px-3 text-base text-ink placeholder:text-ink-muted focus:border-accent focus:bg-card focus:outline-none focus:ring-2 focus:ring-accent/25"
                             />
-                            {errors.email && <p className="text-xs font-medium text-red-700">{errors.email}</p>}
+                            {errors.email && (
+                                <p className="text-xs leading-4 font-medium text-danger">{errors.email}</p>
+                            )}
                         </div>
 
-                        <div className="flex flex-col gap-1.5">
-                            <label htmlFor="password" className="text-sm font-semibold text-ink">
-                                Kata Sandi
+                        <div className="flex flex-col gap-1">
+                            <label htmlFor="password" className="text-sm leading-5 font-medium text-ink">
+                                Kata sandi
                             </label>
                             <input
                                 id="password"
@@ -36,18 +38,20 @@ export default function Login() {
                                 type="password"
                                 required
                                 autoComplete="current-password"
-                                placeholder="Masukkan kata sandi"
-                                className="min-h-12 w-full rounded-xl border border-line bg-surface px-3.5 text-base text-ink placeholder:text-muted/70 focus:border-brand focus:bg-card focus:outline-none"
+                                placeholder="Kata sandi"
+                                className="min-h-11 w-full rounded-lg border border-line-strong bg-surface px-3 text-base text-ink placeholder:text-ink-muted focus:border-accent focus:bg-card focus:outline-none focus:ring-2 focus:ring-accent/25"
                             />
-                            {errors.password && <p className="text-xs font-medium text-red-700">{errors.password}</p>}
+                            {errors.password && (
+                                <p className="text-xs leading-4 font-medium text-danger">{errors.password}</p>
+                            )}
                         </div>
 
-                        <label className="flex min-h-11 cursor-pointer items-center gap-2.5 text-sm text-muted">
+                        <label className="flex min-h-10 cursor-pointer items-center gap-2 text-sm leading-5 text-ink-secondary">
                             <input
                                 type="checkbox"
                                 name="remember"
                                 value="true"
-                                className="h-5 w-5 rounded border-line accent-brand"
+                                className="h-4 w-4 rounded-xs border-line-strong accent-accent"
                             />
                             <span>Ingat saya di perangkat ini</span>
                         </label>
@@ -55,7 +59,7 @@ export default function Login() {
                         <button
                             type="submit"
                             disabled={processing}
-                            className="inline-flex min-h-12 w-full items-center justify-center rounded-xl bg-brand px-4 py-3 text-sm font-semibold text-white transition hover:bg-brand-hover disabled:opacity-60"
+                            className="inline-flex min-h-11 w-full items-center justify-center rounded-lg bg-accent px-4 text-sm font-medium text-white transition-[background-color,transform] duration-150 ease-ui hover:bg-accent-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/40 active:scale-[0.98] disabled:opacity-60"
                         >
                             {processing ? 'Memproses...' : 'Masuk'}
                         </button>

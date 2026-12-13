@@ -43,7 +43,7 @@ export default function AppLayout({ title, subtitle, backHref, headerAction, chi
         },
         {
             href: '/motor',
-            label: 'Cari Motor',
+            label: 'Motor',
             match: (url) => url === '/motor' || (url.startsWith('/motor/') && url !== '/motor/tambah'),
             icon: <SearchIcon />,
         },
@@ -51,7 +51,7 @@ export default function AppLayout({ title, subtitle, backHref, headerAction, chi
             href: '/motor/tambah',
             label: 'Tambah',
             match: (url) => url === '/motor/tambah',
-            icon: <PlusCircleIcon />,
+            icon: <PlusIcon />,
         },
         ...(isOwner
             ? [
@@ -67,33 +67,31 @@ export default function AppLayout({ title, subtitle, backHref, headerAction, chi
 
     return (
         <div className="min-h-dvh bg-surface text-ink">
-            <div className="mx-auto flex min-h-dvh w-full max-w-md flex-col bg-surface sm:border-x sm:border-line sm:shadow-sm">
-                <header className="sticky top-0 z-30 border-b border-line bg-card/95 backdrop-blur-sm">
+            <div className="mx-auto flex min-h-dvh w-full max-w-md flex-col bg-surface sm:border-x sm:border-line">
+                <header className="sticky top-0 z-30 border-b border-line bg-surface/95 backdrop-blur-xs">
                     <div className="flex min-h-14 items-center justify-between gap-3 px-4 py-2">
-                        <div className="flex min-w-0 items-center gap-2.5">
+                        <div className="flex min-w-0 items-center gap-3">
                             {backHref ? (
                                 <Link
                                     href={backHref}
                                     aria-label="Kembali"
-                                    className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-line bg-card text-ink transition hover:bg-surface active:scale-[0.98]"
+                                    className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-line-strong bg-card text-ink-secondary transition-[color,background-color,transform] duration-150 ease-ui hover:bg-raised hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/40 active:scale-[0.98]"
                                 >
                                     <BackIcon />
                                 </Link>
                             ) : (
                                 <span
                                     aria-hidden="true"
-                                    className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-brand text-white"
+                                    className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-line bg-card text-ink"
                                 >
-                                    <WrenchIcon />
+                                    <BrandMark />
                                 </span>
                             )}
 
                             <div className="min-w-0">
-                                <p className="truncate text-[11px] font-semibold tracking-wide text-muted uppercase">
-                                    {workshopName ?? appName}
-                                </p>
-                                <h1 className="truncate text-base leading-tight font-bold text-ink">{title}</h1>
-                                {subtitle && <p className="truncate text-xs text-muted">{subtitle}</p>}
+                                <p className="truncate text-xs leading-4 text-ink-muted">{workshopName ?? appName}</p>
+                                <h1 className="truncate text-base leading-5 font-semibold text-ink">{title}</h1>
+                                {subtitle && <p className="truncate text-xs leading-4 text-ink-muted">{subtitle}</p>}
                             </div>
                         </div>
 
@@ -104,7 +102,7 @@ export default function AppLayout({ title, subtitle, backHref, headerAction, chi
                                     href="/logout"
                                     method="post"
                                     as="button"
-                                    className="inline-flex min-h-11 items-center rounded-xl border border-line bg-card px-3 text-xs font-semibold text-muted transition hover:bg-surface hover:text-ink"
+                                    className="inline-flex min-h-9 items-center rounded-lg px-3 text-xs font-medium text-ink-secondary transition-colors duration-150 ease-ui hover:bg-raised hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/40"
                                 >
                                     Keluar
                                 </Link>
@@ -117,9 +115,10 @@ export default function AppLayout({ title, subtitle, backHref, headerAction, chi
                     {notice && (
                         <div
                             role="status"
-                            className="mb-4 rounded-xl border border-emerald-200 bg-emerald-50 px-3.5 py-3 text-sm font-medium text-emerald-900"
+                            className="mb-4 flex items-center gap-2 rounded-lg border border-positive/20 bg-positive-soft px-3 py-3 text-sm leading-5 font-medium text-positive"
                         >
-                            {notice}
+                            <span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 rounded-full bg-positive" />
+                            <span>{notice}</span>
                         </div>
                     )}
 
@@ -128,7 +127,7 @@ export default function AppLayout({ title, subtitle, backHref, headerAction, chi
 
                 <nav
                     aria-label="Navigasi utama"
-                    className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-card/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-sm"
+                    className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-card/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-xs"
                 >
                     <ul
                         className={`mx-auto grid w-full max-w-md ${
@@ -142,15 +141,17 @@ export default function AppLayout({ title, subtitle, backHref, headerAction, chi
                                     <Link
                                         href={item.href}
                                         aria-current={active ? 'page' : undefined}
-                                        className={`flex min-h-16 flex-col items-center justify-center gap-1 px-2 py-2 text-xs font-medium transition ${
-                                            active ? 'text-brand' : 'text-muted hover:text-ink'
+                                        className={`relative flex min-h-16 flex-col items-center justify-center gap-1 px-2 py-2 text-xs leading-4 font-medium transition-colors duration-150 ease-ui focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent/40 ${
+                                            active ? 'text-accent' : 'text-ink-muted hover:text-ink'
                                         }`}
                                     >
-                                        <span
-                                            className={`inline-flex h-8 w-12 items-center justify-center rounded-full transition ${
-                                                active ? 'bg-brand-soft' : ''
-                                            }`}
-                                        >
+                                        {active && (
+                                            <span
+                                                aria-hidden="true"
+                                                className="absolute inset-x-4 top-0 h-0.5 rounded-b-xs bg-accent"
+                                            />
+                                        )}
+                                        <span className="inline-flex h-5 w-5 items-center justify-center">
                                             {item.icon}
                                         </span>
                                         <span className="truncate">{item.label}</span>
@@ -165,13 +166,13 @@ export default function AppLayout({ title, subtitle, backHref, headerAction, chi
     );
 }
 
-function WrenchIcon() {
+export function BrandMark() {
     return (
-        <svg viewBox="0 0 24 24" fill="none" className="h-5 w-5" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" className="h-[18px] w-[18px]" aria-hidden="true">
             <path
                 d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.1-3.1a5.5 5.5 0 0 1-7.4 7.4l-6.7 6.7a2.1 2.1 0 1 1-3-3l6.7-6.7a5.5 5.5 0 0 1 7.4-7.4l-3.1 3.1Z"
                 stroke="currentColor"
-                strokeWidth="2"
+                strokeWidth="1.5"
                 strokeLinecap="round"
                 strokeLinejoin="round"
             />
@@ -181,11 +182,11 @@ function WrenchIcon() {
 
 function BackIcon() {
     return (
-        <svg viewBox="0 0 24 24" fill="none" className="h-5 w-5" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" className="h-[18px] w-[18px]" aria-hidden="true">
             <path
                 d="M15 18l-6-6 6-6"
                 stroke="currentColor"
-                strokeWidth="2"
+                strokeWidth="1.5"
                 strokeLinecap="round"
                 strokeLinejoin="round"
             />
@@ -195,11 +196,11 @@ function BackIcon() {
 
 function BellIcon() {
     return (
-        <svg viewBox="0 0 24 24" fill="none" className="h-5 w-5" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" className="h-[18px] w-[18px]" aria-hidden="true">
             <path
                 d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9ZM13.73 21a2 2 0 0 1-3.46 0"
                 stroke="currentColor"
-                strokeWidth="2"
+                strokeWidth="1.5"
                 strokeLinecap="round"
                 strokeLinejoin="round"
             />
@@ -209,29 +210,29 @@ function BellIcon() {
 
 function SearchIcon() {
     return (
-        <svg viewBox="0 0 24 24" fill="none" className="h-5 w-5" aria-hidden="true">
-            <circle cx="11" cy="11" r="7" stroke="currentColor" strokeWidth="2" />
-            <path d="m20 20-3.5-3.5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+        <svg viewBox="0 0 24 24" fill="none" className="h-[18px] w-[18px]" aria-hidden="true">
+            <circle cx="11" cy="11" r="7" stroke="currentColor" strokeWidth="1.5" />
+            <path d="m20 20-3.5-3.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
         </svg>
     );
 }
 
-function PlusCircleIcon() {
+function PlusIcon() {
     return (
-        <svg viewBox="0 0 24 24" fill="none" className="h-5 w-5" aria-hidden="true">
-            <circle cx="12" cy="12" r="9" stroke="currentColor" strokeWidth="2" />
-            <path d="M12 8v8M8 12h8" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+        <svg viewBox="0 0 24 24" fill="none" className="h-[18px] w-[18px]" aria-hidden="true">
+            <circle cx="12" cy="12" r="9" stroke="currentColor" strokeWidth="1.5" />
+            <path d="M12 8v8M8 12h8" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
         </svg>
     );
 }
 
 function UsersIcon() {
     return (
-        <svg viewBox="0 0 24 24" fill="none" className="h-5 w-5" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" className="h-[18px] w-[18px]" aria-hidden="true">
             <path
                 d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"
                 stroke="currentColor"
-                strokeWidth="2"
+                strokeWidth="1.5"
                 strokeLinecap="round"
                 strokeLinejoin="round"
             />

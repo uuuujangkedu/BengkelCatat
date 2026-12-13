@@ -1,6 +1,8 @@
 import { useForm } from '@inertiajs/react';
 import { type FormEvent, useState } from 'react';
 
+import { formatPlateDisplay } from '@/components/format';
+import { LicensePlate } from '@/components/LicensePlate';
 import AppLayout from '@/layouts/AppLayout';
 
 interface MotorcycleSummary {
@@ -62,25 +64,21 @@ export default function Create({ motorcycle, defaultServiceDate, defaultRemindOn
 
     return (
         <AppLayout
-            title="Catat Servis"
-            subtitle={`${motorcycle.plate} · ${motorcycle.brandModel}`}
+            title="Catat servis"
+            subtitle={`${formatPlateDisplay(motorcycle.plate)} · ${motorcycle.brandModel}`}
             backHref={`/motor/${motorcycle.id}`}
         >
             <section className="flex flex-col gap-4">
-                <div className="rounded-2xl border border-line bg-card px-4 py-3 shadow-xs">
-                    <div className="flex items-center justify-between gap-2">
-                        <span className="inline-block rounded-lg bg-slate-bar px-2.5 py-1 font-mono text-sm font-bold tracking-wider text-white">
-                            {motorcycle.plate}
-                        </span>
-                        <span className="truncate text-xs font-medium text-muted">{motorcycle.customerName}</span>
-                    </div>
+                <div className="flex items-center justify-between gap-3 rounded-xl border border-line bg-card px-4 py-3 shadow-[0_1px_2px_rgba(0,0,0,0.04)]">
+                    <LicensePlate plate={motorcycle.plate} />
+                    <span className="truncate text-sm leading-5 text-ink-secondary">{motorcycle.customerName}</span>
                 </div>
 
-                <div className="rounded-2xl border border-line bg-card p-4 shadow-xs">
+                <div className="rounded-xl border border-line bg-card p-5 shadow-[0_1px_2px_rgba(0,0,0,0.04)]">
                     <form onSubmit={submit} className="flex flex-col gap-4">
-                        <div className="flex flex-col gap-1.5">
-                            <label htmlFor="service_date" className="text-sm font-semibold text-ink">
-                                Tanggal Servis
+                        <div className="flex flex-col gap-1">
+                            <label htmlFor="service_date" className="text-sm leading-5 font-medium text-ink">
+                                Tanggal servis
                             </label>
                             <input
                                 id="service_date"
@@ -89,15 +87,15 @@ export default function Create({ motorcycle, defaultServiceDate, defaultRemindOn
                                 required
                                 value={data.service_date}
                                 onChange={(event) => handleServiceDateChange(event.target.value)}
-                                className="min-h-12 w-full rounded-xl border border-line bg-surface px-3.5 text-base text-ink focus:border-brand focus:bg-card focus:outline-none"
+                                className="min-h-11 w-full rounded-lg border border-line-strong bg-surface px-3 font-mono text-base text-ink tabular-nums focus:border-accent focus:bg-card focus:outline-none focus:ring-2 focus:ring-accent/25"
                             />
                             {errors.service_date && (
-                                <p className="text-xs font-medium text-red-700">{errors.service_date}</p>
+                                <p className="text-xs leading-4 font-medium text-danger">{errors.service_date}</p>
                             )}
                         </div>
 
-                        <div className="flex flex-col gap-1.5">
-                            <label htmlFor="odometer" className="text-sm font-semibold text-ink">
+                        <div className="flex flex-col gap-1">
+                            <label htmlFor="odometer" className="text-sm leading-5 font-medium text-ink">
                                 Odometer (km)
                             </label>
                             <input
@@ -111,15 +109,17 @@ export default function Create({ motorcycle, defaultServiceDate, defaultRemindOn
                                 inputMode="numeric"
                                 value={data.odometer}
                                 onChange={(event) => setData('odometer', event.target.value)}
-                                placeholder="Contoh: 18500"
-                                className="min-h-12 w-full rounded-xl border border-line bg-surface px-3.5 text-base text-ink placeholder:text-muted/70 focus:border-brand focus:bg-card focus:outline-none"
+                                placeholder="18500"
+                                className="min-h-11 w-full rounded-lg border border-line-strong bg-surface px-3 font-mono text-base text-ink tabular-nums placeholder:font-sans placeholder:text-ink-muted focus:border-accent focus:bg-card focus:outline-none focus:ring-2 focus:ring-accent/25"
                             />
-                            {errors.odometer && <p className="text-xs font-medium text-red-700">{errors.odometer}</p>}
+                            {errors.odometer && (
+                                <p className="text-xs leading-4 font-medium text-danger">{errors.odometer}</p>
+                            )}
                         </div>
 
-                        <div className="flex flex-col gap-1.5">
-                            <label htmlFor="description" className="text-sm font-semibold text-ink">
-                                Pekerjaan Servis
+                        <div className="flex flex-col gap-1">
+                            <label htmlFor="description" className="text-sm leading-5 font-medium text-ink">
+                                Pekerjaan servis
                             </label>
                             <textarea
                                 id="description"
@@ -128,16 +128,16 @@ export default function Create({ motorcycle, defaultServiceDate, defaultRemindOn
                                 required
                                 value={data.description}
                                 onChange={(event) => setData('description', event.target.value)}
-                                placeholder="Contoh: Ganti oli mesin, bersihkan filter udara"
-                                className="w-full rounded-xl border border-line bg-surface px-3.5 py-3 text-base text-ink placeholder:text-muted/70 focus:border-brand focus:bg-card focus:outline-none"
+                                placeholder="Ganti oli mesin, cek rem"
+                                className="w-full rounded-lg border border-line-strong bg-surface px-3 py-2 text-base leading-6 text-ink placeholder:text-ink-muted focus:border-accent focus:bg-card focus:outline-none focus:ring-2 focus:ring-accent/25"
                             />
                             {errors.description && (
-                                <p className="text-xs font-medium text-red-700">{errors.description}</p>
+                                <p className="text-xs leading-4 font-medium text-danger">{errors.description}</p>
                             )}
                         </div>
 
-                        <div className="flex flex-col gap-1.5">
-                            <label htmlFor="cost" className="text-sm font-semibold text-ink">
+                        <div className="flex flex-col gap-1">
+                            <label htmlFor="cost" className="text-sm leading-5 font-medium text-ink">
                                 Biaya (Rp)
                             </label>
                             <input
@@ -150,22 +150,22 @@ export default function Create({ motorcycle, defaultServiceDate, defaultRemindOn
                                 inputMode="numeric"
                                 value={data.cost}
                                 onChange={(event) => setData('cost', event.target.value)}
-                                placeholder="Contoh: 85000"
-                                className="min-h-12 w-full rounded-xl border border-line bg-surface px-3.5 text-base text-ink placeholder:text-muted/70 focus:border-brand focus:bg-card focus:outline-none"
+                                placeholder="85000"
+                                className="min-h-11 w-full rounded-lg border border-line-strong bg-surface px-3 font-mono text-base text-ink tabular-nums placeholder:font-sans placeholder:text-ink-muted focus:border-accent focus:bg-card focus:outline-none focus:ring-2 focus:ring-accent/25"
                             />
-                            {errors.cost && <p className="text-xs font-medium text-red-700">{errors.cost}</p>}
+                            {errors.cost && <p className="text-xs leading-4 font-medium text-danger">{errors.cost}</p>}
                         </div>
 
-                        <div className="flex flex-col gap-1.5">
+                        <div className="flex flex-col gap-1">
                             <div className="flex items-center justify-between gap-2">
-                                <label htmlFor="remind_on" className="text-sm font-semibold text-ink">
-                                    Tanggal Pengingat
+                                <label htmlFor="remind_on" className="text-sm leading-5 font-medium text-ink">
+                                    Tanggal pengingat
                                 </label>
                                 {data.remind_on ? (
                                     <button
                                         type="button"
                                         onClick={handleClearReminder}
-                                        className="text-xs font-semibold text-muted hover:text-ink"
+                                        className="text-xs leading-4 font-medium text-ink-muted transition-colors duration-150 ease-ui hover:text-ink"
                                     >
                                         Kosongkan
                                     </button>
@@ -173,9 +173,9 @@ export default function Create({ motorcycle, defaultServiceDate, defaultRemindOn
                                     <button
                                         type="button"
                                         onClick={handleResetDefaultReminder}
-                                        className="text-xs font-semibold text-brand hover:underline"
+                                        className="text-xs leading-4 font-medium text-accent transition-colors duration-150 ease-ui hover:underline"
                                     >
-                                        Set +60 hari
+                                        Atur +60 hari
                                     </button>
                                 )}
                             </div>
@@ -188,20 +188,22 @@ export default function Create({ motorcycle, defaultServiceDate, defaultRemindOn
                                     setManualReminder(true);
                                     setData('remind_on', event.target.value);
                                 }}
-                                className="min-h-12 w-full rounded-xl border border-line bg-surface px-3.5 text-base text-ink focus:border-brand focus:bg-card focus:outline-none"
+                                className="min-h-11 w-full rounded-lg border border-line-strong bg-surface px-3 font-mono text-base text-ink tabular-nums focus:border-accent focus:bg-card focus:outline-none focus:ring-2 focus:ring-accent/25"
                             />
-                            <p className="text-xs text-muted">
-                                Default +60 hari dari tanggal servis. Kosongkan jika tidak perlu pengingat.
+                            <p className="text-xs leading-4 text-ink-muted">
+                                Default +60 hari dari tanggal servis, boleh dikosongkan
                             </p>
-                            {errors.remind_on && <p className="text-xs font-medium text-red-700">{errors.remind_on}</p>}
+                            {errors.remind_on && (
+                                <p className="text-xs leading-4 font-medium text-danger">{errors.remind_on}</p>
+                            )}
                         </div>
 
                         <button
                             type="submit"
                             disabled={processing}
-                            className="mt-1 inline-flex min-h-12 w-full items-center justify-center rounded-xl bg-brand px-4 py-3 text-sm font-semibold text-white transition hover:bg-brand-hover disabled:opacity-60"
+                            className="mt-2 inline-flex min-h-11 w-full items-center justify-center rounded-lg bg-accent px-4 text-sm font-medium text-white transition-[background-color,transform] duration-150 ease-ui hover:bg-accent-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/40 active:scale-[0.98] disabled:opacity-60"
                         >
-                            {processing ? 'Menyimpan...' : 'Simpan Catatan Servis'}
+                            {processing ? 'Menyimpan...' : 'Simpan catatan servis'}
                         </button>
                     </form>
                 </div>
