@@ -54,7 +54,7 @@ impl UserPolicy {
             return Access::deny_as_not_found();
         }
 
-        if user.is_owner() && user.id != target.id {
+        if user.is_owner() && user.id != target.id && target.role == UserRole::Staff {
             Access::allow()
         } else {
             Access::deny("Anda tidak memiliki izin untuk menghapus akun ini.")
