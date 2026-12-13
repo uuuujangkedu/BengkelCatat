@@ -7,7 +7,7 @@ use laravel::prelude::*;
 use laravel::validation::invalid;
 use serde::Serialize;
 
-use crate::models::{Customer, Motorcycle, MotorcyclePolicy, User};
+use crate::models::{Customer, Motorcycle, MotorcyclePolicy, Service, User};
 use crate::support::{normalize_plate, normalize_whatsapp};
 
 #[laravel::query]
@@ -173,6 +173,20 @@ pub async fn store(
     Ok(redirect!(show, &motorcycle))
 }
 
+#[derive(Serialize)]
+#[serde(rename_all = "camelCase")]
+struct ServiceHistoryItem {
+    id: u64,
+    service_date: String,
+    odometer: u32,
+    description: String,
+    cost: u64,
+    remind_on: Option<String>,
+    reminded_at: Option<String>,
+    reminder_closed_at: Option<String>,
+    recorded_by: String,
+}
+
 pub async fn show(Authenticated(user): Authenticated<User>, Params(id): Params<u64>) -> laravel::Result<Page> {
     let motorcycle = Motorcycle::query()
         .filter(Motorcycle::workshop_id.eq(user.workshop_id))
@@ -185,6 +199,27 @@ pub async fn show(Authenticated(user): Authenticated<User>, Params(id): Params<u
 
     head::merge(Head::new().title(format!("Motor {}", motorcycle.plate)));
 
+    let services: Vec<ServiceHistoryItem> = Service::query()
+        .filter(Service::workshop_id.eq(user.workshop_id) & Service::motorcycle_id.eq(motorcycle.id))
+        .with(Service::user)
+        .order_by(Service::service_date.desc())
+        .order_by(Service::id.desc())
+        .get()
+        .await?
+        .into_iter()
+        .map(|service| ServiceHistoryItem {
+            id: service.id,
+            service_date: service.service_date.to_string(),
+            odometer: service.odometer,
+            description: service.description,
+            cost: service.cost,
+            remind_on: service.remind_on.map(|date| date.to_string()),
+            reminded_at: service.reminded_at.map(|ts| ts.to_string()),
+            reminder_closed_at: service.reminder_closed_at.map(|ts| ts.to_string()),
+            recorded_by: service.user.name.clone(),
+        })
+        .collect();
+
     let detail = MotorcycleItem {
         id: motorcycle.id,
         plate: motorcycle.plate,
@@ -193,5 +228,8 @@ pub async fn show(Authenticated(user): Authenticated<User>, Params(id): Params<u
         customer_whatsapp: motorcycle.customer.whatsapp.clone(),
     };
 
-    Ok(inertia::render("Motorcycles/Show", props! { motorcycle => detail }))
+    Ok(inertia::render(
+        "Motorcycles/Show",
+        props! { motorcycle => detail, services },
+    ))
 }

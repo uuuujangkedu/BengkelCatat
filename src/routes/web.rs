@@ -1,7 +1,7 @@
 use laravel::auth::{Authenticate, RedirectIfAuthenticated};
 use laravel::prelude::*;
 
-use crate::http::handlers::{motorcycles, reminders, sessions};
+use crate::http::handlers::{motorcycles, reminders, services, sessions};
 
 pub fn routes(route: &mut Router) {
     route.middleware(RedirectIfAuthenticated).group(|route| {
@@ -17,6 +17,9 @@ pub fn routes(route: &mut Router) {
         route.get("/motor/tambah", motorcycles::create);
         route.post("/motor", motorcycles::store);
         route.get("/motor/{id}", motorcycles::show);
+
+        route.get("/motor/{id}/servis/tambah", services::create);
+        route.post("/motor/{id}/servis", services::store);
     });
 
     route.fallback(async || laravel::abort(404));
